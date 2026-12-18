@@ -1,0 +1,16 @@
+[project]
+name = "complydoc-corpus"
+version = "0.1.0"
+description = "Real-world and demo document corpus for complydoc regression testing."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "pytest>=8.0",
+    "pyyaml>=6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

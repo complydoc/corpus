@@ -1,0 +1,20 @@
+id: EXAMPLE-01
+file: EXAMPLE-01.pdf
+origin: synthetic demo document
+license: CC0-1.0
+status: xfail
+observed_version: "0.8.9"
+issue: "https://github.com/complydoc/complydoc/issues/1"
+notes: |
+  Observed: describe what complydoc did on this file.
+  Expected: describe what should happen instead.
+expect:
+  verdict: ready
+  min_chars: 100
+  max_removed: 0
+  instruction: false
+  unread_none: true
+  must_contain:
+    - "Invoice"
+  must_not_contain:
+    - "12345678"
