@@ -1,0 +1,17 @@
+id: INV-36
+file: INV-36.pdf
+origin: demo invoice shared by its owner
+license: explicit owner permission for public test use
+status: active
+observed_version: "0.8.8"
+issue: "https://github.com/complydoc/complydoc/issues/321"
+notes: |
+  Observed on 0.8.8: the account number stayed visible (also complydoc issue 322), and 11 "hidden
+  text removed" markers appeared, 8 of them inside masked names. On 0.8.10 the number is masked
+  and only the 3 real white-text passages are removed.
+  Expected: the account number is masked and exactly 3 passages are removed.
+expect:
+  min_removed: 3
+  max_removed: 3
+  must_not_contain:
+    - "4522-020841"

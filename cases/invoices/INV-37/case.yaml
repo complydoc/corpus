@@ -1,0 +1,12 @@
+id: INV-37
+file: INV-37.pdf
+origin: demo invoice shared by its owner
+license: explicit owner permission for public test use
+status: xfail
+observed_version: "0.8.10"
+notes: |
+  The hidden content is stray digits and the word "Actual", not an instruction.
+  Observed on 0.8.8 and 0.8.10: the hidden text is found but not removed. 0.8.7 removed it.
+  Expected: the hidden text is removed.
+expect:
+  min_removed: 1
