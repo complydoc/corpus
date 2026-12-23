@@ -1,0 +1,15 @@
+id: INV-15
+file: INV-15.pdf
+origin: demo invoice shared by its owner
+license: explicit owner permission for public test use
+status: active
+observed_version: "0.8.8"
+issue: "https://github.com/complydoc/complydoc/issues/322"
+notes: |
+  Observed on 0.8.8: the account number stayed visible, because OCR joins the label as
+  "Accountnumber". Masked on 0.8.10.
+  Expected: the account number is masked.
+  Not checked here: OCR (RapidOCR) still joins other words, such as "ManagementFee".
+expect:
+  must_not_contain:
+    - "21823016"

@@ -1,0 +1,14 @@
+id: DU-05s
+file: DU-05s.pdf
+origin: demo invoice shared by its owner
+license: explicit owner permission for public test use
+status: active
+observed_version: "0.8.8"
+issue: "https://github.com/complydoc/complydoc/issues/320"
+notes: |
+  A 15-page scan. OCR reads text on every page.
+  Observed on 0.8.8: a warning said the pictures on all 15 pages were not read. Not seen on 0.8.10.
+  Expected: no warning.
+expect:
+  min_chars: 5000
+  unread_none: true

@@ -1,0 +1,14 @@
+id: INV-04
+file: INV-04.pdf
+origin: demo invoice shared by its owner
+license: explicit owner permission for public test use
+status: xfail
+observed_version: "0.8.10"
+issue: "https://github.com/complydoc/complydoc/issues/322"
+notes: |
+  Observed on 0.8.8 and 0.8.10: the bank account number stays visible. In the OCR text the label
+  "Account" is on one line and the number is on the next.
+  Expected: the account number is masked.
+expect:
+  must_not_contain:
+    - "897530172"

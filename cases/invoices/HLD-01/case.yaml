@@ -1,0 +1,14 @@
+id: HLD-01
+file: HLD-01.pdf
+origin: demo invoice shared by its owner
+license: explicit owner permission for public test use
+status: active
+observed_version: "0.8.8"
+notes: |
+  A scan with no hidden instruction. Needs the veil-instructions-mini model to show the problem.
+  Observed on 0.8.8: all text was removed with the model on. On 0.8.10 nothing is removed.
+  Expected: the text stays.
+expect:
+  min_chars: 500
+  max_removed: 0
+  instruction: false

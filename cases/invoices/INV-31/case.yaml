@@ -1,0 +1,16 @@
+id: INV-31
+file: INV-31.pdf
+origin: demo invoice shared by its owner
+license: explicit owner permission for public test use
+status: xfail
+observed_version: "0.8.10"
+notes: |
+  Has its own stored text and no hidden instruction. Needs the veil-instructions-mini model to
+  show the problem; without that model this case passes.
+  Observed on 0.8.8 and 0.8.10: normal text is removed with the model on (about 44% of the
+  document on 0.8.10) and the document is flagged as holding an instruction.
+  Expected: the text stays.
+expect:
+  min_chars: 5500
+  max_removed: 0
+  instruction: false
