@@ -58,6 +58,51 @@ def test_case_ids_are_unique() -> None:
         seen[case_id] = path
 
 
+def _is_strict_non_negative_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def validate_expect(expect: Any, case_path: Path | str = "<case>") -> None:
+    assert isinstance(expect, dict), f"{case_path}: expect must be a mapping"
+    unknown_expect = set(expect.keys()) - ALLOWED_EXPECT_KEYS
+    assert not unknown_expect, f"{case_path}: unknown expect keys {sorted(unknown_expect)}"
+    if "verdict" in expect:
+        assert expect["verdict"] in ALLOWED_VERDICTS
+    for int_key in ("min_chars", "min_removed", "max_removed"):
+        if int_key in expect:
+            assert _is_strict_non_negative_int(expect[int_key]), (
+                f"{case_path}: {int_key!r} must be a non-negative integer, got {expect[int_key]!r}"
+            )
+    if "min_removed" in expect and "max_removed" in expect:
+        assert expect["min_removed"] <= expect["max_removed"], (
+            f"{case_path}: min_removed ({expect['min_removed']}) must be <= "
+            f"max_removed ({expect['max_removed']})"
+        )
+    for bool_key in ("instruction", "unread_none"):
+        if bool_key in expect:
+            assert isinstance(expect[bool_key], bool)
+    for list_key in ("must_contain", "must_not_contain"):
+        if list_key in expect:
+            assert isinstance(expect[list_key], list) and all(
+                isinstance(x, str) for x in expect[list_key]
+            )
+
+
+@pytest.mark.parametrize(
+    "bad_expect",
+    [
+        {"min_chars": True},
+        {"min_removed": False},
+        {"max_removed": True},
+        {"min_removed": -1},
+        {"min_removed": 5, "max_removed": 2},
+    ],
+)
+def test_validate_expect_rejects_invalid_bounds_and_booleans(bad_expect: dict[str, Any]) -> None:
+    with pytest.raises(AssertionError):
+        validate_expect(bad_expect, "synthetic/case.yaml")
+
+
 @pytest.mark.parametrize(
     "case_path",
     iter_case_files(),
@@ -92,19 +137,4 @@ def test_case_manifest(case_path: Path) -> None:
 
     expect = data.get("expect")
     if expect is not None:
-        assert isinstance(expect, dict), f"{case_path}: expect must be a mapping"
-        unknown_expect = set(expect.keys()) - ALLOWED_EXPECT_KEYS
-        assert not unknown_expect, f"{case_path}: unknown expect keys {sorted(unknown_expect)}"
-        if "verdict" in expect:
-            assert expect["verdict"] in ALLOWED_VERDICTS
-        for int_key in ("min_chars", "min_removed", "max_removed"):
-            if int_key in expect:
-                assert isinstance(expect[int_key], int) and expect[int_key] >= 0
-        for bool_key in ("instruction", "unread_none"):
-            if bool_key in expect:
-                assert isinstance(expect[bool_key], bool)
-        for list_key in ("must_contain", "must_not_contain"):
-            if list_key in expect:
-                assert isinstance(expect[list_key], list) and all(
-                    isinstance(x, str) for x in expect[list_key]
-                )
+        validate_expect(expect, case_path)
